@@ -22,15 +22,6 @@ Vérifications : `npm run typecheck` et `npm run lint`.
 
 Ajouter une réalisation : déposer l'image, l'importer dans `portfolio.ts`, ajouter une ligne au tableau `works`.
 
-## À confirmer avec la cliente AVANT la mise en ligne
-
-- [ ] Autorisation de montrer les visages, noms complets (tee-shirts de Noël, peut-être des enfants), prénoms, numéros de clients et marques visibles
-- [ ] Accord pour le portrait et la légende « Odile GNANSOUNOU, responsable »
-- [ ] Textes rédigés pour le site : présentation, vision, approche, engagement, description des services et des étapes
-- [ ] Prestations d'imprimerie affichées (bâches, kakémonos, badges), déduites des médias
-- [ ] Titres et catégories des réalisations (casquette, bics, gourde classés en sérigraphie)
-- [ ] 01 60 06 02 87 bien actif sur WhatsApp
-- [ ] Logo définitif et comptes de réseaux sociaux
 
 ## Médias non publiés
 
