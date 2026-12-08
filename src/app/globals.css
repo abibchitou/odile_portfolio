@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-violet: #35105d;
+  --color-orange: #f58213;
+  --color-mist: #f5f4f7;
+  --color-ink: #25212b;
+  --font-display: "Outfit Variable", system-ui, sans-serif;
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-ink antialiased; overflow-x: clip; }
+  h1, h2, h3 { @apply font-display; text-wrap: balance; }
+  section[id] { scroll-margin-top: 4.5rem; }
+  :focus-visible { outline: 3px solid var(--color-orange); outline-offset: 3px; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .h2 { @apply text-4xl font-semibold leading-[1.05] tracking-tight text-violet sm:text-5xl lg:text-6xl; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[.97]; }
+  .btn-orange { @apply bg-orange text-ink hover:brightness-105; }
+  .btn-violet { @apply bg-violet text-white; }
+  .btn-line { @apply border-2 border-violet text-violet hover:bg-violet hover:text-white; }
+  .field { @apply mt-1.5 w-full rounded-lg border border-ink/30 bg-white px-4 py-3 text-base text-ink aria-[invalid=true]:border-red-700; }
+
+  /* Repères de coupe : la signature visuelle, empruntée aux planches d'imprimeur. */
+  .crop { position: relative; }
+  .crop::before, .crop::after {
+    content: ""; position: absolute; inset: -14px; pointer-events: none;
+    --c: var(--crop-color, var(--color-violet));
+    background:
+      linear-gradient(var(--c), var(--c)) left 0 top 14px / 10px 1px,
+      linear-gradient(var(--c), var(--c)) left 14px top 0 / 1px 10px,
+      linear-gradient(var(--c), var(--c)) right 0 top 14px / 10px 1px,
+      linear-gradient(var(--c), var(--c)) right 14px top 0 / 1px 10px;
+    background-repeat: no-repeat;
+  }
+  .crop::after { transform: scaleY(-1); }
+}
+
+/* ---------- Motion : « l'atelier d'impression ». Le contenu reste visible sans JavaScript. ---------- */
+:root {
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --t-fast: 180ms;
+  --t-reveal: 650ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Accueil : repères, balayage « raclette », calage de la mire (1,4 s au total). */
+  .hero-marks::before, .hero-marks::after { animation: marks 500ms var(--ease) both; }
+  .hero-tile { animation: squeegee 600ms var(--ease) both; animation-delay: calc(200ms + var(--i) * 150ms); }
+  .hero-registration { animation: register 500ms var(--ease) 900ms both; }
+
+  /* Titres : montée derrière un masque. */
+  .js [data-reveal="title"] { overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+  .js [data-reveal="title"] > span { display: block; transform: translateY(115%); transition: transform var(--t-reveal) var(--ease); }
+  .js [data-reveal="title"] > span:nth-child(2) { transition-delay: 140ms; }
+  .js [data-reveal="title"].is-visible > span { transform: none; }
+
+  /* Images : on masque l'enfant, pas l'élément observé, sinon l'observateur ne le voit jamais. */
+  .js [data-reveal^="wipe"] > * { clip-path: inset(0 100% 0 0); transition: clip-path 700ms var(--ease); }
+  .js [data-reveal="wipe-left"] > * { clip-path: inset(0 0 0 100%); }
+  .js [data-reveal^="wipe"].is-visible > * { clip-path: inset(0); }
+  .js [data-reveal^="wipe"].crop::before, .js [data-reveal^="wipe"].crop::after { opacity: 0; transition: opacity 300ms ease 550ms; }
+  .js [data-reveal^="wipe"].is-visible::before, .js [data-reveal^="wipe"].is-visible::after { opacity: 1; }
+
+  .fade-in { animation: fade 350ms var(--ease) both; }
+  .msg-in { animation: msg 220ms var(--ease) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@keyframes marks { from { opacity: 0; inset: -34px; } }
+@keyframes squeegee { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes register { from { opacity: 0; transform: rotate(-90deg) scale(1.5); } }
+@keyframes fade { from { opacity: 0; transform: scale(.97); } }
+@keyframes msg { from { opacity: 0; transform: translateY(-4px); } }
+
+/* View Transitions : filtres du portfolio et visionneuse. */
+::view-transition-group(*) { animation-duration: 380ms; animation-timing-function: var(--ease); }
+::view-transition-old(media), ::view-transition-new(media) { height: 100%; width: 100%; object-fit: contain; }
+
+dialog.lightbox { width: 100%; height: 100dvh; max-width: none; max-height: none; background: rgb(22 6 40 / .97); color: white; border: 0; padding: 0; }
+dialog.lightbox::backdrop { background: rgb(22 6 40 / .9); }
+body:has(dialog.lightbox[open]) { overflow: hidden; }
